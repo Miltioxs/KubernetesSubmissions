@@ -20,3 +20,7 @@ Go to the Browser and type `http://localhost:8081/status` or `http://localhost:8
 2. Deploy log_ouput `kubectl apply -f manifests` here I am deploying the ingress for log_output and pingpong 
 3. Deploy pingpong ../pingpong/manifests `kubectl apply -f manifests`
 4. Test paths `http://<ingress-address>/status` for log_output and `http://<ingress-address>/pingpong` for pinpong 
+
+## Deploy in GKE Cluster - Gateway API - Httproutes (log_output)
+1. Deploy gateway from /log_output/manifest/ `kubectl apply -f gateway.yaml`
+2. Deploy httproutes for logoutput /log_output/manifest/ `kubectl apply -f httproute-logoutput.yaml`
