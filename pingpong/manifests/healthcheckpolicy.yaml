@@ -1,0 +1,17 @@
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: pingpong-healthcheck
+  namespace: exercises
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        # / increments the counter, so the GKE health check uses /healthz instead
+        requestPath: /healthz
+  targetRef:
+    group: ""
+    kind: Service
+    name: pingpong-service

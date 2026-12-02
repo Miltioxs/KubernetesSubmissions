@@ -31,13 +31,12 @@ async fn main() {
         .and_then(|value| value.parse().ok())
         .unwrap_or(3000);
 
-    // GET /pingpong answers "pong N" and then increments the counter
+    // GET / answers "pong N" and then increments the counter; the HTTPRoute rewrites /pingpong to /
+    // GET /healthz answers the GKE health check without touching the counter
     // GET /pings answers the total number of pongs, used by log-output over HTTP
     let app = Router::new()
-        // GKE Ingress health check: it expects a 200 on / even though the app is served on another path
-        .route("/", get(|| async { "ok" }))
         .route(
-            "/pingpong",
+            "/",
             get(|State(client): State<Arc<Client>>| async move {
                 // The increment happens inside Postgres, so concurrent requests never lose a count
                 // count - 1 is the value before the increment, so the first request gets "pong 0"
@@ -51,6 +50,8 @@ async fn main() {
                     .map_err(database_error)
             }),
         )
+        // Must not be /, otherwise every health check would increment the counter
+        .route("/healthz", get(|| async { "ok" }))
         .route(
             "/pings",
             get(|State(client): State<Arc<Client>>| async move {

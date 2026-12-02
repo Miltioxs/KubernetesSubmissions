@@ -27,3 +27,16 @@ select table `SELECT * FROM pingpong_counter;`
 2. Deploy manifest `kubectl apply -f manifests`
 3. Wait a moment, and then verify all is installed `kubectl get po -nexercises` `kubectl get svc -nexercises`
 4. Use the IP of loadbalancer to check de aplication is response as expected `http://<replace with loadbalance-ip>/pingpong`
+
+## 3.4. Rewritten routing - 
+
+### pre instalations required
+1. Create cluster `gcloud container clusters create dwk-cluster --zone=europe-north1-b --cluster-version=1.36 --disk-size=32 --num-nodes=4 --machine-type=e2-small`
+2. Enable gateway `gcloud container clusters update dwk-cluster --location=europe-north1-b --gateway-api=standard`
+3. Create namespace `kubectl create namespace exercises`
+
+### Deploy pingpong app
+
+1. Deploy gateway from /log_output/manifest `kubectl apply -f gateway.yaml`
+2. Deploy pigpong app from /pinpgong/ `kubectl apply -f /manifest/`
+3. Test from browser http://<gateway-ip>/pingpong 

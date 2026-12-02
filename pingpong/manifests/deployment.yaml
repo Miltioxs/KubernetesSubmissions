@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: pingpong
-        image: miltioxs/pingpong:v3.2
+        image: miltioxs/pingpong:v3.4.1
         env:
         - name: PORT
           value: "3000"
