@@ -63,4 +63,4 @@ jobs:
         run: |-
           kustomize edit set image PROJECT/$APP=$IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl rollout status deployment $APP
+          kubectl rollout status deployment -n project $APP-dep
