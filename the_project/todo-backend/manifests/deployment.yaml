@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: miltioxs/todo-app:backend-v2.10
+          image: PROJECT/todo-backend
           envFrom:
             - configMapRef:
                 name: todo-backend-configmap

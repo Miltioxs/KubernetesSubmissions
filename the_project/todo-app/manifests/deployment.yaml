@@ -19,7 +19,7 @@ spec:
           claimName: local-storage-todo-app-pvc
       containers:
         - name: todo-app
-          image: miltioxs/todo-app:v2.2
+          image: PROJECT/todo-app
           envFrom:
             - configMapRef:
                 name: todo-app-configmap
