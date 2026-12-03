@@ -2,6 +2,8 @@ name: Release todo-app
 
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'the_project/todo-app/**'
       - 'the_project/manifests/todo-app/**'
