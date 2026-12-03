@@ -1,0 +1,54 @@
+name: Delete environment
+
+on:
+  delete:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_ID: ${{ secrets.GKE_PROJECT }}
+  GKE_CLUSTER: dwk-cluster
+  GKE_ZONE: europe-north1-b
+  # En el evento delete, la rama borrada está en github.event.ref
+  DELETED_BRANCH: ${{ github.event.ref }}
+
+jobs:
+  delete-environment:
+    name: Delete environment for ${{ github.event.ref }}
+    # Solo ramas (no tags) y nunca main
+    if: github.event.ref_type == 'branch' && github.event.ref != 'main'
+    runs-on: ubuntu-latest
+    environment: main
+
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: "${{ secrets.WORKLOAD_IDENTITY_PROVIDER }}"
+          service_account: "${{ secrets.SERVICE_ACCOUNT }}"
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Get GKE credentials
+        uses: google-github-actions/get-gke-credentials@v3
+        with:
+          cluster_name: ${{ env.GKE_CLUSTER }}
+          project_id: ${{ env.PROJECT_ID }}
+          location: ${{ env.GKE_ZONE }}
+
+      - name: Compute namespace
+        run: |
+          NS=$(echo "$DELETED_BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-63 | sed 's/^-*//; s/-*$//')
+          # Protección extra: nunca borrar estos namespaces
+          case "$NS" in
+            ""|project|default|kube-system|kube-public|kube-node-lease)
+              echo "Refusing to delete namespace '$NS'"; exit 1 ;;
+          esac
+          echo "NAMESPACE=$NS" >> $GITHUB_ENV
+
+      - name: Delete namespace
+        run: |
+          kubectl delete namespace $NAMESPACE --ignore-not-found --wait=true
+          kubectl get namespaces

@@ -2,6 +2,8 @@ name: Release todo-backend
 
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'the_project/todo-backend/**'
       - 'the_project/manifests/todo-backend/**'
