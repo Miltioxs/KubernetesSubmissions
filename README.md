@@ -39,3 +39,4 @@
 - [3.4.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.4/pingpong)
 - [3.5.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.5/the_project)
 - [3.6.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.6/.github/workflows)
+- [3.7.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.7/.github/workflows)
