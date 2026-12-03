@@ -1,0 +1,24 @@
+name: Release todo-app
+
+on:
+  push:
+    paths:
+      - 'the_project/todo-app/**'
+      - 'the_project/manifests/todo-app/**'
+      - '.github/workflows/todo-app.yaml'
+      - '.github/workflows/deploy-service.yaml'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: todo-app-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-service.yaml
+    with:
+      app: todo-app
+    secrets: inherit
