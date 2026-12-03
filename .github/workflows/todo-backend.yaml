@@ -9,6 +9,8 @@ on:
       - 'the_project/manifests/todo-backend/**'
       - '.github/workflows/todo-backend.yaml'
       - '.github/workflows/deploy-service.yaml'
+  create:
+  workflow_dispatch:
 
 permissions:
   contents: read

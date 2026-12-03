@@ -20,7 +20,7 @@ jobs:
     # Solo ramas (no tags) y nunca main
     if: github.event.ref_type == 'branch' && github.event.ref != 'main'
     runs-on: ubuntu-latest
-    environment: main
+    environment: GKE_PROJECT
 
     steps:
       - uses: google-github-actions/auth@v3
