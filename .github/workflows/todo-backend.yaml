@@ -3,9 +3,9 @@ name: Release todo-backend
 on:
   push:
     paths:
-      - 'the_project/todo-app/**'
-      - 'the_project/manifests/todo-app/**'
-      - '.github/workflows/todo-app.yaml'
+      - 'the_project/todo-backend/**'
+      - 'the_project/manifests/todo-backend/**'
+      - '.github/workflows/todo-backend.yaml'
       - '.github/workflows/deploy-service.yaml'
 
 permissions:
@@ -13,12 +13,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: todo-app-${{ github.ref_name }}
+  group: todo-backend-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
   deploy:
     uses: ./.github/workflows/deploy-service.yaml
     with:
-      app: todo-app
+      app: todo-backend
     secrets: inherit
