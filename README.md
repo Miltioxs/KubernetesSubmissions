@@ -38,3 +38,4 @@
 - [3.3.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.3/log_output)
 - [3.4.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.4/pingpong)
 - [3.5.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.5/the_project)
+- [3.6.](https://github.com/miltioxs/KubernetesSubmissions/tree/3.6/the_project)
