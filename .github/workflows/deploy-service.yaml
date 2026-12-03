@@ -69,4 +69,4 @@ jobs:
           kustomize edit set namespace $NAMESPACE
           kustomize edit set image PROJECT/$APP=$IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl rollout status deployment -n project $APP-dep
+          kubectl rollout status deployment -n $NAMESPACE $APP-dep
