@@ -4,3 +4,8 @@ resources:
   - manifests/configmap.yaml
   - manifests/service.yaml
   - manifests/deployment.yaml
+
+# ...
+images:
+  - name: PROJECT/todo-app
+    newName: default

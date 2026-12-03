@@ -6,3 +6,8 @@ resources:
   - manifests/service.yaml
   - manifests/deployment.yaml
   - manifests/wiki-todo-cronjob.yaml
+
+# ...
+images:
+  - name: PROJECT/todo-backend
+    newName: default
