@@ -6,7 +6,9 @@ resources:
   - manifests/service.yaml
   - manifests/deployment.yaml
   - manifests/wiki-todo-cronjob.yaml
-
+  ## GKE 
+  - ../manifests
+  - ../../local_storage
 # ...
 images:
   - name: PROJECT/todo-backend

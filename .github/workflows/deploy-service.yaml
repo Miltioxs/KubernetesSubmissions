@@ -16,6 +16,8 @@ env:
   REPOSITORY: my-repository
   APP: ${{ inputs.app }}
   BRANCH: ${{ github.ref_name }}
+  # main keeps deploying to "project"; every other branch gets its own namespace
+  NAMESPACE: ${{ github.ref_name == 'main' && 'project' || github.ref_name }}
 
 jobs:
   build-publish-deploy:
@@ -61,6 +63,10 @@ jobs:
       - name: Deploy
         working-directory: the_project/${{ inputs.app }}
         run: |-
+          # Idempotent: creates the namespace only if it does not exist yet
+          kubectl create namespace $NAMESPACE --dry-run=client -o yaml | kubectl apply -f -
+          kubectl config set-context --current --namespace=$NAMESPACE
+          kustomize edit set namespace $NAMESPACE
           kustomize edit set image PROJECT/$APP=$IMAGE_TAG
           kustomize build . | kubectl apply -f -
           kubectl rollout status deployment -n project $APP-dep
