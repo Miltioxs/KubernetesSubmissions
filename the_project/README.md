@@ -87,3 +87,7 @@ of this project).
 
 For this project, DIY is the better fit: the data is not critical, costs stay low, and the
 per-branch environments from the previous exercises would get expensive with a separate Cloud SQL instance each. For a real production system with valuable data, Cloud SQL is usually worth the extra cost, because reliable backups, point-in-time recovery and HA come with almost no effort.
+
+## Exercises 3.10. The project, step 18
+
+- kubectl apply -f `the_project/manifest/cronjob-backup-todo.yaml`
