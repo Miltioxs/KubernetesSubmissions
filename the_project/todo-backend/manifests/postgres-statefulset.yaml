@@ -47,7 +47,7 @@ spec:
             cpu: "100m"
           limits:
             memory: "386Mi"
-            cpu: "20m"
+            cpu: "200m"
         ports:
         - containerPort: 5432
           name: postgres
