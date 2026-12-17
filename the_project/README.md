@@ -91,3 +91,7 @@ per-branch environments from the previous exercises would get expensive with a s
 ## Exercises 3.10. The project, step 18
 
 - kubectl apply -f `the_project/manifest/cronjob-backup-todo.yaml`
+
+## 3.12. The project, step 20
+
+- check this route the_project/todo-backend/asessts/'3.12. The project, step 20.png'
