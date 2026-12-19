@@ -1,4 +1,4 @@
-use axum::{Router, extract::State, routing::get};
+use axum::{Router, extract::State, http::StatusCode, routing::get};
 use std::{env, sync::Arc, time::Duration};
 use tokio::net::TcpListener;
 
@@ -39,6 +39,16 @@ async fn main() {
     let app = Router::new()
         // GKE Ingress health check: it expects a 200 on / even though the app is served on another path
         .route("/", get(|| async { "ok" }))
+        // Readiness probe: ready only while pingpong answers with the count
+        .route(
+            "/healthz",
+            get(|State(state): State<Arc<AppState>>| async move {
+                fetch_pongs(&state)
+                    .await
+                    .map(|_| "ok")
+                    .map_err(|_| (StatusCode::SERVICE_UNAVAILABLE, "pingpong not available"))
+            }),
+        )
         .route(
             "/status",
             get(|State(state): State<Arc<AppState>>| async move {

@@ -40,7 +40,7 @@ spec:
         - name: shared-files
           mountPath: /usr/src/app/files
       - name: log-reader
-        image: miltioxs/log-output:log-reader-v3.2
+        image: miltioxs/log-output:log-reader-v4.1
         env:
         # Define the environment variable
         - name: PORT
@@ -62,6 +62,15 @@ spec:
         ports:
         - containerPort: 3000
           name: http-log-output
+        # Ready only when pingpong answers with the count
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http-log-output
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          # The call to pingpong uses a 2 s timeout; the 1 s default would fail
+          timeoutSeconds: 3
         volumeMounts:
         - name: shared-files
           mountPath: /usr/src/app/files

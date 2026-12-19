@@ -32,7 +32,7 @@ async fn main() {
         .unwrap_or(3000);
 
     // GET / answers "pong N" and then increments the counter; the HTTPRoute rewrites /pingpong to /
-    // GET /healthz answers the GKE health check without touching the counter
+    // GET /healthz is the readiness probe: ok only while the database answers
     // GET /pings answers the total number of pongs, used by log-output over HTTP
     let app = Router::new()
         .route(
@@ -51,7 +51,16 @@ async fn main() {
             }),
         )
         // Must not be /, otherwise every health check would increment the counter
-        .route("/healthz", get(|| async { "ok" }))
+        .route(
+            "/healthz",
+            get(|State(client): State<Arc<Client>>| async move {
+                client
+                    .batch_execute("SELECT 1")
+                    .await
+                    .map(|_| "ok")
+                    .map_err(database_error)
+            }),
+        )
         .route(
             "/pings",
             get(|State(client): State<Arc<Client>>| async move {

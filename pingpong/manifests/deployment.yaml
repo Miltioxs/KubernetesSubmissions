@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: pingpong
-        image: miltioxs/pingpong:v3.4.1
+        image: miltioxs/pingpong:v4.1
         env:
         - name: PORT
           value: "3000"
@@ -32,3 +32,10 @@ spec:
         ports:
         - containerPort: 3000
           name: http-pingpong
+        # Ready only when the database answers
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http-pingpong
+          initialDelaySeconds: 5
+          periodSeconds: 5

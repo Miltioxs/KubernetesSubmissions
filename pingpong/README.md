@@ -40,3 +40,7 @@ select table `SELECT * FROM pingpong_counter;`
 1. Deploy gateway from /log_output/manifest `kubectl apply -f gateway.yaml`
 2. Deploy pigpong app from /pinpgong/ `kubectl apply -f /manifest/`
 3. Test from browser http://<gateway-ip>/pingpong 
+
+### Deploy pingpong app with kustomize
+
+- Goto deployapps/logoutput-pingpong and read the instructions
