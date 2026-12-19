@@ -25,6 +25,6 @@ Go to the Browser and type `http://localhost:8081/status` or `http://localhost:8
 1. Deploy gateway from /log_output/manifest/ `kubectl apply -f gateway.yaml`
 2. Deploy httproutes for logoutput /log_output/manifest/ `kubectl apply -f httproute-logoutput.yaml`
 
-### Deploy log-output with kustomize
+## Deploy log-output with kustomize - 4.1. Readines probe
 
 - Goto deployapps/logoutput-pingpong and read the instructions
